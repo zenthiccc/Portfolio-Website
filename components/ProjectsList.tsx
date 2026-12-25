@@ -1,17 +1,12 @@
 import { getRepos } from "@/lib/github";
 import { ProjectItem } from "./ProjectItem";
+import { TerminalSection } from "./TerminalWindow";
 
 export async function ProjectsList() {
   const repos = await getRepos();
 
   return (
-    <section aria-labelledby="projects-heading" className="flex flex-col gap-10">
-      <h2
-        id="projects-heading"
-        className="font-display text-xl font-semibold tracking-tight sm:text-2xl"
-      >
-        Projects
-      </h2>
+    <TerminalSection id="projects" title="Projects" path="~/projects">
       {repos.length === 0 ? (
         <p className="text-sm text-muted">No projects to show right now.</p>
       ) : (
@@ -21,6 +16,6 @@ export async function ProjectsList() {
           ))}
         </div>
       )}
-    </section>
+    </TerminalSection>
   );
 }

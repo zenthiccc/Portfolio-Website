@@ -1,6 +1,6 @@
 # Portfolio Website
 
-A dark-first, single-page site
+A dark, terminal-style single-page site
 with a sticky header and an experience timeline that stays pinned while the
 projects list scrolls. On small screens the timeline stacks above the projects.
 
@@ -12,8 +12,8 @@ live in `lib/data.ts`.
 - [Next.js 16](https://nextjs.org) — App Router, TypeScript, Turbopack
 - [Tailwind CSS v4](https://tailwindcss.com) — `@import "tailwindcss"` + `@theme` tokens
 - [`simple-icons`](https://simple-icons.org) — brand-colored language icons
-- Light/dark theming with a View Transitions wipe; the only client component is
-  `components/ThemeToggle.tsx`.
+- Dark terminal look: JetBrains Mono and VT323 via `next/font`; visitors can
+  pick the accent color (terminal green by default)
 
 ## Getting started
 

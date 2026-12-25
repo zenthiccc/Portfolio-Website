@@ -19,17 +19,16 @@ experience timeline stacks above the projects list. Content lives in
 
 - Next.js 16 (App Router, TypeScript, Turbopack)
 - Tailwind CSS v4 (`@import "tailwindcss"` + `@theme` tokens in `app/globals.css`)
-- Static page; the only client JS is `components/ThemeToggle.tsx`.
-- Light/dark theming: dark tokens live in `@theme`; light overrides live under
-  `html.light` (cream palette). Default follows the OS (`prefers-color-scheme`);
-  the toggle persists to `localStorage` and an inline script in
-  `app/layout.tsx` sets the class before paint to avoid a flash.
-- Theme switching animates with a sliding wipe using the View Transitions API
-  (`document.startViewTransition` in `ThemeToggle`, `::view-transition-*` rules
-  in `globals.css`); browsers without it fall back to a plain color transition,
-  and `prefers-reduced-motion` disables it. Do not add a `background-color`
-  transition on `body` unconditionally — it defeats the view-transition
-  snapshot (the "new" frame would capture the old color).
+- Static page; the client JS is `components/AccentPicker.tsx` and the
+  `InlineScript` helper.
+- Accent picker: visitors choose from the list in `lib/accents.ts` (terminal
+  green is the default; the rest are signature colors of popular terminal
+  themes). The choice persists to `localStorage`, sets
+  `data-accent` on `<html>`, and an inline script in `app/layout.tsx` applies it
+  before paint. To add one, add its name and label to `lib/accents.ts` plus an
+  `--accent-*` value and `html[data-accent]` rule in `app/globals.css`.
+- Dark only: there is no light mode or theme toggle. Color tokens live in
+  `@theme` in `app/globals.css`, accent values in the `html` rule below it.
 
 ## Commands
 
@@ -56,14 +55,23 @@ experience timeline stacks above the projects list. Content lives in
   add new mappings to `icons` in that file.
 - Components live in `components/`. Presentational only; they read from
   `lib/data.ts`.
-- Typography: Inter (body) + Space Grotesk (`font-display`, headings) +
-  JetBrains Mono (`font-mono`, meta/periods).
+- Typography: terminal look. JetBrains Mono for all text, VT323
+  (`font-display`) for the name and section headings. VT323 has a single weight
+  and a small x-height: do not bold it, and size it up. The header,
+  Projects, and Work Experience each sit in a `TerminalWindow` (title bar with
+  macOS-colored dots and a path); the two lists use `TerminalSection`, which adds
+  the `>` prompt heading. Both live in `components/TerminalWindow.tsx`. The
+  experience window is capped to the viewport on `lg` and scrolls inside itself
+  only when the screen is too short for it.
 - Experience renders as a timeline (accent dots on a left rule), not cards.
 - Sticky layout: the page scrolls normally (so the wheel works over any part
   of the page) while the header (`lg:sticky lg:top-0`) and experience column
-  (`lg:sticky lg:top-36`) stay pinned. The header keeps its own `lg:pt-5`/`pb-5`
-  padding and an opaque background; its `top-36` offset on the experience
-  assumes the header's ~134px height. Do not reintroduce a full-height
+  (`lg:sticky lg:top-43`) stay pinned. The header wrapper has an opaque
+  background and vertical padding, so projects disappear behind it with a small
+  gap. Section title bars are sticky too (`top-0`, `lg:top-43`), so each window
+  stays labeled while its content scrolls. The `top-43` offsets, the experience
+  window's `max-h`, and `scroll-padding-top` in `globals.css` all assume the
+  header's 172px height; update them together. Do not reintroduce a full-height
   `overflow-hidden` shell — a `flex-1` there overrides `h-screen` and makes the
   whole page grow.
 - Company logos are static assets in `public/logos/`; each `Experience` entry
@@ -75,15 +83,26 @@ experience timeline stacks above the projects list. Content lives in
 
 ## Theme tokens (`app/globals.css`)
 
-| Token                 | Dark        | Light (`.light`) | Use                       |
-| --------------------- | ----------- | ---------------- | ------------------------- |
-| `--color-background`  | `#020d1cdb` | `#faf6ee`        | page background           |
-| `--color-surface`     | `#0a0a0a`   | `#f1ebdd`        | cards / raised surfaces   |
-| `--color-border`      | `#1f2937`   | `#e4dccb`        | hairlines, card borders   |
-| `--color-foreground`  | `#ededed`   | `#1c1917`        | primary text              |
-| `--color-muted`       | `#9ca3af`   | `#6f6757`        | secondary text, dates     |
-| `--color-accent`      | `#e09a19`   | `#ac0d0d`        | links, timeline dots, meta |
+| Token                     | Value     | Use                                   |
+| ------------------------- | --------- | ------------------------------------- |
+| `--color-background`      | `#000000` | page background                       |
+| `--color-surface`         | `#0a0a0a` | window title bars, raised surfaces    |
+| `--color-border`          | `#1f2937` | hairlines, window borders             |
+| `--color-foreground`      | `#ededed` | primary text                          |
+| `--color-muted`           | `#9ca3af` | secondary text, dates                 |
+| `--color-accent`          | `#33ff33` | default; follows the accent picker    |
+| `--color-window-close`    | `#ff5f57` | red window dot                        |
+| `--color-window-minimize` | `#febc2e` | yellow window dot                     |
+| `--color-window-zoom`     | `#28c840` | green window dot                      |
 
 ## Status
 
 See `progress.md` for the current state and open items.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

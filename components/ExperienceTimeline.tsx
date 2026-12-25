@@ -1,23 +1,20 @@
 import Image from "next/image";
 import { experience } from "@/lib/data";
+import { TerminalSection } from "./TerminalWindow";
 
 export function ExperienceTimeline() {
   return (
-    <section
-      aria-labelledby="experience-heading"
-      className="flex flex-col gap-8"
+    <TerminalSection
+      id="experience"
+      title="Work Experience"
+      path="~/experience"
+      className="lg:max-h-[calc(100dvh-11.5rem)]"
     >
-      <h2
-        id="experience-heading"
-        className="font-display text-xl font-semibold tracking-tight sm:text-2xl"
-      >
-        Work Experience
-      </h2>
-      <ol className="flex flex-col gap-8 border-l border-border">
+      <ol className="flex flex-col gap-5 border-l border-border">
         {experience.map((entry) => (
           <li
             key={`${entry.company}-${entry.period}`}
-            className="relative pl-8"
+            className="relative pl-6 sm:pl-8"
           >
             <span
               aria-hidden="true"
@@ -32,7 +29,7 @@ export function ExperienceTimeline() {
                 className="h-10 w-10 shrink-0 rounded-md"
               />
               <div className="min-w-0">
-                <p className="font-mono text-xs text-muted">{entry.period}</p>
+                <p className="text-xs text-muted">{entry.period}</p>
                 <p className="mt-1 font-semibold">{entry.company}</p>
                 <p className="text-sm text-muted">{entry.role}</p>
               </div>
@@ -40,6 +37,6 @@ export function ExperienceTimeline() {
           </li>
         ))}
       </ol>
-    </section>
+    </TerminalSection>
   );
 }

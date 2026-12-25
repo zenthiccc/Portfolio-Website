@@ -80,6 +80,34 @@ Legend: ✅ done · 🚧 in progress · ⬜ todo
   from `.env.example`, allowed it through `.gitignore`, removed the unused
   create-next-app SVGs, replaced the default README, and refreshed this file /
   `AGENTS.md` (dropped the `resume.md` references).
+- 2026-12-25 — Moved to terminal typography: JetBrains Mono for all text and
+  VT323 for the name (with a blinking block cursor) and section headings (with a
+  `>` prompt, via `components/SectionHeading.tsx`). Dropped Inter and Space
+  Grotesk. The header is ~132px on desktop, so `lg:top-36` still clears it.
+- 2026-12-25 — Replaced the sideways theme wipe with a soft-edged vertical sweep
+  (down to light, up to dark), made the dark background opaque, paused element
+  color transitions during the switch, and moved the toggle icon choice to CSS.
+  Verified in Chrome: both directions, rapid toggling, reduced motion, blocked
+  storage, and 320–1555px widths.
+- 2026-12-25 — Dark mode background is now pure black (`#000000`).
+- 2026-12-25 — Redrew the favicon (`app/icon.svg`) as pixel "JD" letters with an
+  amber block cursor, on a 16x16 grid so it stays sharp at tab size.
+- 2026-12-25 — Put Projects and Work Experience in their own terminal windows
+  (`components/TerminalWindow.tsx`, replacing `SectionHeading.tsx`).
+- 2026-12-25 — Removed light mode: the toggle, its switch animation, the inline
+  theme script, and the light palette. Terminal window dots now use the standard
+  macOS red, yellow, and green.
+- 2026-12-25 — Put the header in its own terminal window too. It is 171px tall on
+  desktop, so the experience offset moved to `lg:top-43`.
+- 2026-12-25 — Default accent is now terminal green (`#33ff33`), including the
+  favicon cursor. Added an accent picker in the header (green, amber, cyan,
+  violet, coral) that remembers the visitor's choice.
+- 2026-12-25 — Accent choices now come from popular terminal themes: Gruvbox,
+  Nord, Tokyo Night, Catppuccin, and Dracula. The default stays the
+  original terminal green (`#33ff33`).
+- 2026-12-25 — Section title bars now stay pinned while their window scrolls, and
+  `scroll-padding-top` keeps keyboard-focused links clear of the pinned bars. The
+  bars carry a black backing above them so no text shows in the gap.
 
 ## Open items
 

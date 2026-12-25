@@ -15,7 +15,7 @@ export function ProjectItem({ repo }: { repo: Repo }) {
 
   return (
     <article>
-      <p className="flex flex-wrap items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.18em]">
+      <p className="flex flex-wrap items-center gap-2 text-xs">
         {icon && language ? (
           <span className="inline-flex items-center" title={language}>
             <LanguageIcon icon={icon} className="h-5.5 w-5.5 shrink-0" />
@@ -29,7 +29,7 @@ export function ProjectItem({ repo }: { repo: Repo }) {
         <span aria-hidden="true">·</span>
         <span>Created {created}</span>
       </p>
-      <h3 className="mt-2 font-display text-lg font-semibold break-words">
+      <h3 className="mt-2 text-base font-bold break-words">
         {repo.name}
       </h3>
       {repo.description ? (

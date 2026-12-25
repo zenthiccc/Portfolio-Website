@@ -5,13 +5,13 @@ import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 export default async function Home() {
   "use cache";
   return (
-    <div className="mx-auto w-full max-w-7xl px-6 pt-12 pb-16 sm:px-10 sm:pt-16">
+    <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-10 sm:pt-10">
       <Header />
-      <main className="mt-12 grid grid-cols-1 gap-12 lg:mt-10 lg:grid-cols-2 lg:gap-16">
+      <main className="mt-8 grid grid-cols-1 gap-8 lg:mt-5 lg:grid-cols-2">
         <div className="order-2 lg:order-1">
           <ProjectsList />
         </div>
-        <div className="order-1 lg:order-2 lg:sticky lg:top-36 lg:self-start">
+        <div className="order-1 lg:order-2 lg:sticky lg:top-43 lg:self-start">
           <ExperienceTimeline />
         </div>
       </main>
