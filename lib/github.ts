@@ -5,11 +5,26 @@ export type Repo = {
   name: string;
   description: string | null;
   url: string;
+  homepage?: string | null;
   language: string | null;
   pushedAt: string;
   createdAt: string;
   stars: number;
 };
+
+function normalizeHomepage(homepage: string | null | undefined): string | null {
+  const raw = homepage?.trim();
+  if (!raw) return null;
+  const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    const parsed = new URL(withScheme);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+    if (parsed.hostname === "josephduronjr.vercel.app") return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
 
 const USERNAME = process.env.GITHUB_USERNAME ?? "zenthiccc";
 
@@ -37,6 +52,7 @@ export async function getRepos(): Promise<Repo[]> {
       name: string;
       description: string | null;
       html_url: string;
+      homepage: string | null;
       language: string | null;
       pushed_at: string;
       created_at: string;
@@ -53,6 +69,7 @@ export async function getRepos(): Promise<Repo[]> {
         name: repo.name,
         description: repo.description ?? null,
         url: repo.html_url,
+        homepage: normalizeHomepage(repo.homepage),
         language: repo.language ?? null,
         pushedAt: repo.pushed_at,
         createdAt: repo.created_at,

@@ -37,15 +37,28 @@ export function ProjectItem({ repo }: { repo: Repo }) {
           {repo.description}
         </p>
       ) : null}
-      <a
-        href={repo.url}
-        target="_blank"
-        rel="noreferrer"
-        className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-opacity hover:opacity-80"
-      >
-        See more in github
-        <span aria-hidden="true">↗</span>
-      </a>
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+        {repo.homepage ? (
+          <a
+            href={repo.homepage}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-opacity hover:opacity-80"
+          >
+            Live demo
+            <span aria-hidden="true">↗</span>
+          </a>
+        ) : null}
+        <a
+          href={repo.url}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-opacity hover:opacity-80"
+        >
+          See more in github
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </article>
   );
 }

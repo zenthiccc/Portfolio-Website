@@ -23,12 +23,27 @@ async function main() {
   const data = await res.json();
   if (!Array.isArray(data)) throw new Error("Unexpected GitHub payload");
 
+  function normalizeHomepage(homepage) {
+    const raw = typeof homepage === "string" ? homepage.trim() : "";
+    if (!raw) return null;
+    const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+    try {
+      const parsed = new URL(withScheme);
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+      if (parsed.hostname === "josephduronjr.vercel.app") return null;
+      return parsed.toString();
+    } catch {
+      return null;
+    }
+  }
+
   const repos = data
     .filter((repo) => !repo.fork && !repo.archived)
     .map((repo) => ({
       name: repo.name,
       description: repo.description ?? null,
       url: repo.html_url,
+      homepage: normalizeHomepage(repo.homepage),
       language: repo.language ?? null,
       pushedAt: repo.pushed_at,
       createdAt: repo.created_at,

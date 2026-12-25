@@ -54,7 +54,7 @@ export const experience: Experience[] = [
   {
     company: "AMS Installation & Maintenance Western Australia",
     role: "Software Developer",
-    period: "Jul 2022 – May 2024 (Freelance)",
+    period: "Jul 2022 – May 2025 (Freelance)",
     logo: { src: "/logos/ams.svg", alt: "AMS Installation & Maintenance" },
   },
   {
