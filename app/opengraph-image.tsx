@@ -7,10 +7,21 @@ export const alt = `${profile.name} — ${profile.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const barlowRegular = await readFile(
-  join(process.cwd(), "assets/Barlow-Regular.ttf"),
+const jetbrainsMono = await readFile(
+  join(process.cwd(), "assets/JetBrainsMono-Regular.ttf"),
 );
-const barlowBold = await readFile(join(process.cwd(), "assets/Barlow-Bold.ttf"));
+const vt323 = await readFile(join(process.cwd(), "assets/VT323-Regular.ttf"));
+
+// ImageResponse cannot read CSS variables; keep in step with app/globals.css.
+const colors = {
+  background: "#000000",
+  surface: "#0a0a0a",
+  border: "#1f2937",
+  foreground: "#ededed",
+  muted: "#9ca3af",
+  accent: "#33ff33",
+  dots: ["#ff5f57", "#febc2e", "#28c840"],
+};
 
 export default function Image() {
   return new ImageResponse(
@@ -18,35 +29,111 @@ export default function Image() {
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
           width: "100%",
           height: "100%",
-          padding: "96px",
-          background: "#020d1c",
-          fontFamily: "Barlow",
+          padding: "56px",
+          background: colors.background,
+          fontFamily: "JetBrains Mono",
         }}
       >
-        <span style={{ fontSize: "84px", fontWeight: 700, color: "#f5f5f5" }}>
-          {profile.name}
-        </span>
-        <span
+        <div
           style={{
-            fontSize: "38px",
-            fontWeight: 400,
-            color: "#9ca3af",
-            marginTop: "28px",
+            display: "flex",
+            flexDirection: "column",
+            flex: 1,
+            border: `2px solid ${colors.border}`,
+            borderRadius: "20px",
+            overflow: "hidden",
           }}
         >
-          {profile.tagline}
-        </span>
+          <div
+            style={{
+              position: "relative",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              height: "76px",
+              background: colors.surface,
+              borderBottom: `2px solid ${colors.border}`,
+              color: colors.muted,
+              fontSize: "26px",
+            }}
+          >
+            <div
+              style={{
+                position: "absolute",
+                left: "30px",
+                top: "25px",
+                display: "flex",
+                gap: "14px",
+              }}
+            >
+              {colors.dots.map((dot) => (
+                <div
+                  key={dot}
+                  style={{
+                    width: "24px",
+                    height: "24px",
+                    borderRadius: "12px",
+                    background: dot,
+                  }}
+                />
+              ))}
+            </div>
+            ~/about
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              flex: 1,
+              padding: "0 64px",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center" }}>
+              <span
+                style={{
+                  fontFamily: "VT323",
+                  fontSize: "128px",
+                  lineHeight: 1,
+                  color: colors.foreground,
+                }}
+              >
+                {profile.name}
+              </span>
+              <div
+                style={{
+                  width: "45px",
+                  height: "78px",
+                  marginLeft: "20px",
+                  background: colors.accent,
+                }}
+              />
+            </div>
+            <span
+              style={{
+                fontSize: "38px",
+                color: colors.muted,
+                marginTop: "24px",
+              }}
+            >
+              {profile.tagline}
+            </span>
+          </div>
+        </div>
       </div>
     ),
     {
       ...size,
       fonts: [
-        { name: "Barlow", data: barlowRegular, weight: 400, style: "normal" },
-        { name: "Barlow", data: barlowBold, weight: 700, style: "normal" },
+        {
+          name: "JetBrains Mono",
+          data: jetbrainsMono,
+          weight: 400,
+          style: "normal",
+        },
+        { name: "VT323", data: vt323, weight: 400, style: "normal" },
       ],
     },
   );

@@ -63,6 +63,9 @@ experience timeline stacks above the projects list. Content lives in
   the `>` prompt heading. Both live in `components/TerminalWindow.tsx`. The
   experience window is capped to the viewport on `lg` and scrolls inside itself
   only when the screen is too short for it.
+- The social preview (`app/opengraph-image.tsx`) mirrors the header window. It
+  cannot read CSS variables or `next/font` files, so it keeps its own copy of the
+  colors and loads TTFs from `assets/`.
 - Experience renders as a timeline (accent dots on a left rule), not cards.
 - Sticky layout: the page scrolls normally (so the wheel works over any part
   of the page) while the header (`lg:sticky lg:top-0`) and experience column

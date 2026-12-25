@@ -108,6 +108,9 @@ Legend: ✅ done · 🚧 in progress · ⬜ todo
 - 2026-12-25 — Section title bars now stay pinned while their window scrolls, and
   `scroll-padding-top` keeps keyboard-focused links clear of the pinned bars. The
   bars carry a black backing above them so no text shows in the gap.
+- 2026-12-25 — Restyled the social preview (`app/opengraph-image.tsx`) as a
+  terminal window. Its fonts are TTFs in `assets/`, because the image renderer
+  cannot use the `next/font` files; they replace Barlow.
 
 ## Open items
 
