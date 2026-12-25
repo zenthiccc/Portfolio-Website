@@ -4,6 +4,14 @@ import { fileURLToPath } from "node:url";
 const USERNAME = process.env.GITHUB_USERNAME ?? "zenthiccc";
 const OUTPUT = fileURLToPath(new URL("../lib/repos.snapshot.json", import.meta.url));
 
+// Homepages not shown as a live demo: this site, and demos that are offline.
+const HIDDEN_HOSTS = new Set([
+  "josephduronjr.vercel.app", // this site
+  "notism.herokuapp.com",
+  "sneakrsapp.herokuapp.com",
+  "nextjs-zenthiccc.vercel.app",
+]);
+
 async function main() {
   const res = await fetch(
     `https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated&visibility=public`,
@@ -30,7 +38,7 @@ async function main() {
     try {
       const parsed = new URL(withScheme);
       if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
-      if (parsed.hostname === "josephduronjr.vercel.app") return null;
+      if (HIDDEN_HOSTS.has(parsed.hostname)) return null;
       return parsed.toString();
     } catch {
       return null;
