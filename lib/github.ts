@@ -1,4 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { focusKeywords } from "./data";
+import { rankRepos } from "./rank";
 import snapshot from "./repos.snapshot.json";
 
 export type Repo = {
@@ -10,6 +12,7 @@ export type Repo = {
   pushedAt: string;
   createdAt: string;
   stars: number;
+  topics: string[];
 };
 
 // Homepages not shown as a live demo: this site, and demos that are offline.
@@ -41,6 +44,8 @@ export async function getRepos(): Promise<Repo[]> {
   cacheLife("hours");
   cacheTag("repos");
 
+  const rankOptions = { owner: USERNAME, focusKeywords, now: Date.now() };
+
   try {
     const res = await fetch(
       `https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated&visibility=public`,
@@ -65,13 +70,14 @@ export async function getRepos(): Promise<Repo[]> {
       pushed_at: string;
       created_at: string;
       stargazers_count: number;
+      topics?: string[];
       fork: boolean;
       archived: boolean;
     }> = await res.json();
 
     if (!Array.isArray(data)) throw new Error("Unexpected GitHub payload");
 
-    return data
+    const repos = data
       .filter((repo) => !repo.fork && !repo.archived)
       .map((repo) => ({
         name: repo.name,
@@ -82,9 +88,11 @@ export async function getRepos(): Promise<Repo[]> {
         pushedAt: repo.pushed_at,
         createdAt: repo.created_at,
         stars: repo.stargazers_count ?? 0,
-      }))
-      .sort((a, b) => Date.parse(b.pushedAt) - Date.parse(a.pushedAt));
+        topics: repo.topics ?? [],
+      }));
+
+    return rankRepos(repos, rankOptions);
   } catch {
-    return snapshot;
+    return rankRepos(snapshot, rankOptions);
   }
 }

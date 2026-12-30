@@ -56,6 +56,7 @@ components/          presentational UI
 lib/
   data.ts            profile + experience content
   github.ts          getRepos() (cached fetch)
+  rank.ts            project ranking score
   repos.snapshot.json  committed fallback data
 public/logos/        company logos
 scripts/             snapshot-repos.mjs
