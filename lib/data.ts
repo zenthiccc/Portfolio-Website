@@ -64,3 +64,32 @@ export const experience: Experience[] = [
     logo: { src: "/logos/skvllpvnkz.svg", alt: "Skvllpvnkz" },
   },
 ];
+
+// Repos mentioning these (in name, description, or topics) rank higher.
+// Use lowercase words separated by spaces: "full stack" also matches "full-stack".
+export const focusKeywords = [
+  "ai",
+  "llm",
+  "agent",
+  "agents",
+  "automation",
+  "workflow",
+  "pipeline",
+  "elt",
+  "etl",
+  "dashboard",
+  "n8n",
+  "playwright",
+  "software engineer",
+  "full stack",
+  "fullstack",
+  "devops",
+  "react",
+  "typescript",
+  "postgres",
+  "self hosted",
+  "mcp",
+  "docker",
+  "rag",
+  "data engineering",
+];

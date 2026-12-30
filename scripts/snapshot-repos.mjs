@@ -56,6 +56,7 @@ async function main() {
       pushedAt: repo.pushed_at,
       createdAt: repo.created_at,
       stars: repo.stargazers_count ?? 0,
+      topics: repo.topics ?? [],
     }))
     .sort((a, b) => new Date(b.pushedAt) - new Date(a.pushedAt));
 

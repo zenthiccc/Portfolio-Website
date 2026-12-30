@@ -43,10 +43,14 @@ experience timeline stacks above the projects list. Content lives in
 - **Projects come from GitHub**, not `lib/data.ts`. `lib/github.ts` exposes
   `getRepos()` (cached via `use cache` + `cacheLife("hours")` +
   `cacheTag("repos")`), which fetches public, non-fork, non-archived repos for
-  `GITHUB_USERNAME` (default `zenthiccc`), newest-updated first. On any failure
+  `GITHUB_USERNAME` (default `zenthiccc`), ranked by `lib/rank.ts`. On any failure
   it falls back to the committed `lib/repos.snapshot.json`, refreshed by
   `scripts/snapshot-repos.mjs` (`npm run snapshot:repos`, also runs on
   `prebuild`). Optional `GITHUB_TOKEN` env var raises the API rate limit.
+- **Project order** is a score computed in `lib/rank.ts`: live demo, recent
+  pushes, `focusKeywords` matches (`lib/data.ts`), stars, description, active
+  time span, and topics. Coursework, practice, and profile repos lose points but
+  stay listed. Ties go to the newest push. The snapshot fallback is ranked too.
 - **Language icons** in the Projects meta line come from `simple-icons` via
   `components/LanguageIcon.tsx`, rendered inline as brand-colored SVGs
   (server-rendered, no client JS). The map covers ~100 common GitHub languages

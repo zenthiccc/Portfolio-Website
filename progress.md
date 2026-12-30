@@ -111,6 +111,9 @@ Legend: ✅ done · 🚧 in progress · ⬜ todo
 - 2026-12-25 — Restyled the social preview (`app/opengraph-image.tsx`) as a
   terminal window. Its fonts are TTFs in `assets/`, because the image renderer
   cannot use the `next/font` files; they replace Barlow.
+- 2026-12-30 — Projects are now ranked by a score (`lib/rank.ts`) instead of the
+  last push date, using GitHub data plus `focusKeywords` in `lib/data.ts`. The
+  snapshot now stores repo topics.
 
 ## Open items
 
